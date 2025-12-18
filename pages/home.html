@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UnitMate - Home</title>
+    <link rel="shortcut icon" href="../Assets/lOGO.ico" type="image/x-icon" />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <div class="background-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+    </div>
+
+    <nav class="navbar">
+      <div class="nav-left">
+        <img src="../Assets/lOGO.png" alt="UnitMate" class="nav-logo" />
+        <span class="nav-title">UnitMate</span>
+      </div>
+
+      <ul class="nav-menu">
+        <li><a href="#" class="Active">Home</a></li>
+        <li><a href="Konversi.html">Konversi</a></li>
+        <li><a href="Riwayat.html">Riwayat</a></li>
+        <li><a href="about.html">Tentang Kami</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <button class="theme-toggle" id="themeToggle">
+          <span class="theme-icon">🌙</span>
+        </button>
+      </div>
+    </nav>
+
+    <div class="container">
+      <div class="header">
+        <div class="content">
+          <div class="left-content">
+            <h1>Konversi Satuan, Mudah & Akurat</h1>
+            <p>
+              Klik konversi dan konversi dengan simpel konversi yang akurat
+              dengan cepat, semua dalam satu tempat
+            </p>
+            <div class="buttons">
+              <button class="btn btn-primary">Coba Gratis</button>
+              <button class="btn btn-secondary">PELAJARI LEBIH LANJUT</button>
+            </div>
+          </div>
+
+          <div class="right-content">
+            <div class="card-container">
+              <!-- Tambahkan data-category untuk menghubungkan ke konversi -->
+              <div class="unit-card" data-category="length">
+                <span class="unit-icon">📏</span>
+                <span class="unit-name">Panjang</span>
+              </div>
+              <div class="unit-card" data-category="weight">
+                <span class="unit-icon">⚖️</span>
+                <span class="unit-name">Berat</span>
+              </div>
+              <div class="unit-card" data-category="time">
+                <span class="unit-icon">⏱️</span>
+                <span class="unit-name">Waktu</span>
+              </div>
+              <div class="unit-card" data-category="temperature">
+                <span class="unit-icon">🌡️</span>
+                <span class="unit-name">Suhu</span>
+              </div>
+              <div class="unit-card" data-category="currency">
+                <span class="unit-icon">💵</span>
+                <span class="unit-name">Mata Uang</span>
+              </div>
+              <div class="unit-card" data-category="area">
+                <span class="unit-icon">📐</span>
+                <span class="unit-name">Luas</span>
+              </div>
+              <div class="unit-card" data-category="bmi">
+                <span class="unit-icon">❤️</span>
+                <span class="unit-name">Kesehatan</span>
+              </div>
+              <div class="unit-card" data-category="data">
+                <span class="unit-icon">💾</span>
+                <span class="unit-name">Data Digital</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="../Script/home.js"></script>
+    <script>
+      const unitCards = document.querySelectorAll(".unit-card");
+      unitCards.forEach((card) => {
+        card.addEventListener("click", () => {
+          const category = card.getAttribute("data-category");
+          window.location.href = `Konversi.html?category=${category}`;
+        });
+      });
+    </script>
+  </body>
+</html>

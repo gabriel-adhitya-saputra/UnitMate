@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UnitMate - Konversi Satuan Interaktif</title>
+
+    <link rel="shortcut icon" href="../Assets/lOGO.ico" type="image/x-icon" />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <div class="background-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+    </div>
+    
+    <nav class="navbar">
+      <div class="nav-left">
+        <img src="../Assets/lOGO.png" alt="UnitMate" class="nav-logo" />
+        <span class="nav-title">UnitMate</span>
+      </div>
+
+      <ul class="nav-menu">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="#" class="Active">Konversi</a></li>
+        <li><a href="Riwayat.html">Riwayat</a></li>
+        <li><a href="about.html">Tentang Kami</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <button class="theme-toggle" id="themeToggle">
+          <span class="theme-icon">🌙</span>
+        </button>
+      </div>
+    </nav>
+    <div class="container">
+      <!-- Konverter Section -->
+      <div class="converter-section card-glass">
+        <div class="card-header">
+          <span class="card-icon">🔄</span>
+          <h2>Konversi Satuan</h2>
+        </div>
+
+        <div class="input-group">
+          <label for="category">
+            <span class="label-icon">📂</span>
+            Pilih Kategori
+          </label>
+          <select id="category" class="select-enhanced">
+            <option value="length">📏 Panjang (Length)</option>
+            <option value="weight">⚖ Berat (Weight)</option>
+            <option value="temperature">🌡 Suhu (Temperature)</option>
+            <option value="time">⏱ Waktu (Time)</option>
+            <option value="area">📐 Luas (Area)</option>
+            <option value="currency">💵 Mata Uang (Currency)</option>
+            <option value="data">💾 Data Digital (Digital Data)</option>
+            <option value="bmi">🧮 BMI (Body Mass Index)</option>
+          </select>
+        </div>
+
+        <!-- Container untuk konversi biasa -->
+        <div id="standardConversion" class="conversion-box">
+          <div class="input-wrapper from-input">
+            <label>Dari</label>
+            <input
+              type="number"
+              id="inputValue"
+              placeholder="0"
+              value="1"
+              class="input-enhanced"
+            />
+            <select id="fromUnit" class="select-enhanced"></select>
+          </div>
+
+          <div class="arrow-wrapper">
+            <div class="swap-btn">⇄</div>
+          </div>
+
+          <div class="input-wrapper to-input">
+            <label>Ke</label>
+            <input
+              type="text"
+              id="outputValue"
+              placeholder="0"
+              readonly
+              class="input-enhanced output"
+            />
+            <select id="toUnit" class="select-enhanced"></select>
+          </div>
+        </div>
+
+        <!-- Container untuk BMI Calculator -->
+        <div id="bmiCalculator" class="bmi-calculator" style="display: none">
+          <div class="bmi-input-group">
+            <label for="weightInput">
+              <span class="label-icon">⚖</span>
+              Berat Badan
+            </label>
+            <div class="input-wrapper">
+              <input
+                type="number"
+                id="weightInput"
+                placeholder="0"
+                class="input-enhanced"
+                value="70"
+              />
+              <select id="weightUnit" class="select-enhanced">
+                <option value="kg">Kilogram (kg)</option>
+                <option value="lb">Pound (lb)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="bmi-input-group">
+            <label for="heightInput">
+              <span class="label-icon">📏</span>
+              Tinggi Badan
+            </label>
+            <div class="height-input-wrapper">
+              <input
+                type="number"
+                id="heightInput"
+                placeholder="0"
+                class="input-enhanced"
+                value="170"
+              />
+              <select id="heightUnit" class="select-enhanced">
+                <option value="cm">Centimeter (cm)</option>
+                <option value="m">Meter (m)</option>
+                <option value="ft">Feet (ft)</option>
+                <option value="in">Inch (in)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="bmi-result">
+            <div class="bmi-value" id="bmiValue">-</div>
+            <div class="bmi-category" id="bmiCategory">-</div>
+            <div class="bmi-info" id="bmiInfo">
+              Masukkan berat dan tinggi badan
+            </div>
+          </div>
+        </div>
+
+        <button id="copyBtn" class="copy-btn">
+          <span class="btn-icon">📋</span>
+          <span>Salin Hasil</span>
+        </button>
+
+        <!-- Info untuk mata uang -->
+        <div id="currencyInfo" class="currency-info" style="display: none">
+          Kurs diperbarui: <span id="lastUpdated">-</span>
+        </div>
+      </div>
+
+      <!-- Visualisasi -->
+      <div class="visualization card-glass">
+        <div class="card-header">
+          <span class="card-icon">📊</span>
+          <h2>Visualisasi Perbandingan</h2>
+        </div>
+
+        <div class="bars-container">
+          <div class="bar-wrapper">
+            <div class="bar-background">
+              <div class="bar from-bar" id="fromBar">
+                <div class="bar-shine"></div>
+              </div>
+            </div>
+            <span class="bar-label" id="fromLabel">0</span>
+          </div>
+          <div class="bar-wrapper">
+            <div class="bar-background">
+              <div class="bar to-bar" id="toBar">
+                <div class="bar-shine"></div>
+              </div>
+            </div>
+            <span class="bar-label" id="toLabel">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Riwayat -->
+    </div>
+
+    <script src="../Script/konversi.js"></script>
+
+    <script>
+      const urlParams = new URLSearchParams(window.location.search);
+      const selectedCategory = urlParams.get("category");
+
+      if (selectedCategory) {
+        const categorySelect = document.getElementById("category");
+        categorySelect.value = selectedCategory;
+        categorySelect.dispatchEvent(new Event("change"));
+      }
+    </script>
+  </body>
+</html>

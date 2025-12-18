@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UnitMate</title>
+    
+    <link rel="shortcut icon" href="Assets/lOGO.ico" type="image/x-icon" />
+    <link rel="stylesheet" href="css/loading.css" />
+  </head>
+  <body>
+    <div class="loading-container">
+      <div class="logo-box">
+        <img src="Assets/lOGO.png" class="logo" alt="UnitMate" />
+        <h1 class="title">Unit<span>Mate</span></h1>
+      </div>
+
+      <div class="dots"><span></span><span></span><span></span></div>
+    </div>
+
+    <script>
+      setTimeout(() => {
+        const loader = document.querySelector("body");
+
+        // Tambahkan kelas fade-out
+        loader.classList.add("fade-out");
+
+        // Setelah animasi selesai, pindah ke home.html
+        setTimeout(() => {
+            window.location.href = "pages/home.html";
+        }, 900); // waktu harus sama dengan CSS transition
+        
+    }, 4000);
+    </script>
+  </body>
+</html> 

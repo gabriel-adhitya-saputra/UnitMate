@@ -54,8 +54,6 @@ Projects UAS/
 - Dropdown untuk memilih jenis dan target konversi
 
 ## 📝 Catatan
-
-- Laporan lengkap proyek tersedia di file `Laporan Konversi Satuan.docx`
 - Pastikan semua file (HTML, CSS, JS, Assets) berada dalam struktur folder yang sama agar aplikasi berfungsi dengan baik
 
 ## ✅ Status Proyek
